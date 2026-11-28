@@ -6,6 +6,7 @@
     python3 research/eval/langfuse_sync.py baselines         # recall of the API-run arms on dev30
     python3 research/eval/langfuse_sync.py reviews DIR NAME  # a folder of review folders as one run
     python3 research/eval/langfuse_sync.py stage1            # stage 1 datasets, runs and inference test
+    python3 research/eval/langfuse_sync.py prompts           # the reviewer's prompts, one version per change
 
 Keys come from the environment (LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY, LANGFUSE_BASE_URL),
 or from `.env` in this checkout or the main checkout (gitignored; names in `.env.example`).
@@ -158,7 +159,7 @@ def items_of(lf, dataset_name):
     return {it.id: it for it in retry(lf.get_dataset, dataset_name).items}
 
 
-def log_experiment(lf, dataset_name, run_name, description, results):
+def log_experiment(lf, dataset_name, run_name, description, results, metadata=None):
     """Log precomputed results as one Langfuse experiment (SDK v5).
 
     results: {dataset item id: {"output": ..., "scores": {name: number}}}. The task returns the
@@ -189,7 +190,7 @@ def log_experiment(lf, dataset_name, run_name, description, results):
         return out
 
     lf.run_experiment(name=run_name, run_name=run_name, description=description, data=data, task=task,
-                      evaluators=[scores], run_evaluators=[means], max_concurrency=2)
+                      evaluators=[scores], run_evaluators=[means], max_concurrency=2, metadata=metadata)
     lf.flush()
     print(f"{run_name}: {len(data)} items logged to {dataset_name}")
 
@@ -244,6 +245,51 @@ STAGE1_RUNS = [  # (set, arm folder, review file, run name, description)
     ("test2", "t1.2", "science-review.md", "stage1-test2-v1.2",
      "Held out. Reviewer v1.2 (the default since 0.8.0): the same three v1.0 runs re-merged and re-tiered."),
 ]
+
+
+# The Langfuse prompts (see `prompts`) each stage 1 arm ran: three runs of the science prompt, then a merge.
+ARM_PROMPTS = {
+    "v1.0": "stage1/engine-v1.0/science + stage1/engine-v1.0/merge",
+    "t1.0": "stage1/engine-v1.0/science + stage1/engine-v1.0/merge",
+    "v1.1": "stage1/engine-v1.1/science + stage1/engine-v1.1/merge",
+    "t1.1": "stage1/engine-v1.1/science",
+    "v1.2": "stage1/engine-v1.0/science + stage1/engine-v1.2/merge",
+    "v1.2p": "stage1/engine-v1.0/science + stage1/engine-v1.2/merge (paper check)",
+    "t1.2": "stage1/engine-v1.0/science + stage1/engine-v1.2/merge",
+}
+
+
+def prompts(lf):
+    """Register the reviewer's prompts as Langfuse text prompts, so a run's prompt can be opened by name.
+
+    - `engine/<name>` for every prompt in engine/ (what the plugin runs now), labeled `production`
+      and tagged with the reviewer version in engine/VERSION;
+    - `stage1/engine-v<X>/<name>` for the frozen copies the stage 1 runs used, labeled `v<X>`.
+
+    A new Langfuse version is created only when a file's text differs from the latest one, so the
+    command is idempotent: run it after any prompt change. Git stays the source of truth."""
+    head = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"],
+                          capture_output=True, text=True).stdout.strip()
+    reviewer = (ROOT / "engine" / "VERSION").read_text().split()[0]
+    entries = [(f"engine/{f.stem}", f, ["production"], [f"reviewer-{reviewer}"])
+               for f in sorted((ROOT / "engine").glob("*.md"))]
+    for d in sorted((HERE / "stage1").glob("engine-v*")):
+        ver = d.name.removeprefix("engine-")
+        entries += [(f"stage1/{d.name}/{f.stem}", f, [ver], ["frozen"]) for f in sorted(d.glob("*.md"))]
+    made = 0
+    for name, f, labels, tags in entries:
+        text = f.read_text()
+        try:
+            latest = retry(lf.get_prompt, name, label="latest", cache_ttl_seconds=0)
+            if latest.prompt == text:
+                continue
+        except Exception:  # noqa: BLE001  (not yet in Langfuse)
+            pass
+        retry(lf.create_prompt, name=name, prompt=text, type="text", labels=labels, tags=tags,
+              commit_message=f"{f.relative_to(ROOT)} at {head}")
+        made += 1
+        print(f"  {name}: new version ({', '.join(labels)})")
+    print(f"prompts: {len(entries)} checked, {made} new version(s)")
 
 
 def stage1(lf, only=None):
@@ -308,7 +354,9 @@ def stage1(lf, only=None):
                                "review": f.read_text()[:20000], "source": str(f.relative_to(ROOT))},
                     "scores": sc}
         log_experiment(lf, f"stage1-{st}", run_name, desc + " Claude Code subagents (Claude Opus 5.5); "
-                       "Gemini judge. AI-generated.", results)
+                       "Gemini judge. AI-generated.", results,
+                       metadata={"prompts": ARM_PROMPTS.get(arm, ""), "review_file": review,
+                                 "judge": "gemini (api/prompts/judge_v2.md)"})
 
     if only and "stage1-inference" not in only:
         return
@@ -372,7 +420,7 @@ def baselines(lf):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["datasets", "baselines", "reviews", "stage1"])
+    ap.add_argument("command", choices=["datasets", "baselines", "reviews", "stage1", "prompts"])
     ap.add_argument("folder", nargs="?")
     ap.add_argument("run_name", nargs="?")
     ap.add_argument("--dataset")
@@ -386,6 +434,8 @@ def main():
         baselines(lf)
     elif a.command == "stage1":
         stage1(lf, a.only)
+    elif a.command == "prompts":
+        prompts(lf)
     else:
         if not (a.folder and a.run_name and a.dataset):
             sys.exit("reviews needs FOLDER RUN_NAME --dataset NAME")
