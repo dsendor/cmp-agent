@@ -175,6 +175,51 @@ first-to-accepted drop in tier A (3.1 → 1.8) is larger than any arm's but v1.1
 gets there by finding 15 points less. One v1.1 run still empties tier A on more accepted versions;
 v1.2 is the better trade for the stated goal (recall first, then tiering).
 
+### A published referee prompt for comparison (`engine-akhmerov/`, `akhmerov.py`)
+
+The full-text referee prompt of [akhmerov/papers-to-end-all-papers](https://github.com/akhmerov/papers-to-end-all-papers)
+(`review/prompts/review-v2.txt`, CC BY 4.0), written for a survey of papers that use language
+models: a short, unbiased assessment of reproducibility, writing quality and whether the framing
+matches the evidence, with major issues ("would change a main conclusion or how far it can be
+trusted") kept apart from minor ones and an explicit instruction not to pad. A careful, public
+referee prompt written by a condensed matter physicist is a fair test of how much this project's
+method adds. Two variants (`engine-akhmerov/README.md`): **as published**, pointed at
+the local PDF of the version under test (it would otherwise read the latest arXiv version, which
+already answers the referees), 400-word limit included; and **no cap**, without the limit. One run each
+on all 86 versions, headless, Claude Opus 5.5 (the same model as this project's reviewer), the prompt
+alone with none of this project's agent instructions. A second session copied each report's major
+issues under A and minor under C, unchanged, for the judge. 2026-11-28.
+
+| | His prompt, as published | His prompt, no cap | v1.0, one run | **v1.2 (default)** |
+|---|---|---|---|---|
+| Recall, strict, dev2 (22 papers) | 16.4% | | 55% (3 runs) | **54.9%** |
+| Recall, strict, test2 (21 papers) | 13.6% | | 50.4% | **60.1%** |
+| … with partial matches, test2 | 32.4% | | 75.2% | **84.5%** |
+| Tier A precision, test2 | 90.2% | | 86.1% | **83.3%** |
+| Items per review (test2 first versions) | 8.5 | 14.1 | 23.4 | **25.9** |
+| *Must address* first → accepted, test2 (15 papers) | 2.27 → 1.60 | 2.87 → 2.27 | 3.87 → 3.27 | **3.13 → 1.80** |
+| Accepted versions with none, dev2 + test2 | 0/32 | 0/32 | | 5/32 |
+
+The Gemini spending cap stopped the no-cap variant's judging at 10 test2 papers. On those 10, every arm:
+
+| test2, 10 papers | As published | No cap | v1.1, one run | v1.0, one run | v1.0 × 3 | **v1.2** |
+|---|---|---|---|---|---|---|
+| Recall, strict | 15.5% | 32.2% | 47.4% | 53.9% | 64.7% | **68.1%** |
+| Recall, with partial matches | 35.3% | 57.4% | 77.6% | 79.1% | 87.1% | **87.9%** |
+| Tier A precision | 88.2% | 77.3% | 69.2% | 76.3% | 69.6% | **75.0%** |
+| Items per review | 7.8 | 12.9 | 20.6 | 24.4 | 27.7 | 28.2 |
+
+**Reading.** v1.2 finds about four times as many of the referees' concerns as the published prompt
+(60% against 14% strict on the held-out set), and twice as many as the published prompt with its length
+limit removed (68% against 32% on the 10 papers judged). Most of the gap is in how many concerns are
+raised: per item the no-cap variant matches about as often as one v1.0 run (2.5% and 2.2% of the
+concerns per item), so this project's edge is a method that keeps finding specific, real concerns
+(claims to required evidence to gaps, the condensed matter checklist, three merged runs), not sharper
+items. The published prompt's few major issues are precise (88-90% match a referee concern), but its
+tiers do not separate accepted from first versions better than v1.2's, and it never reports none on an
+accepted version. Its reports spend their space on reproducibility and writing, which referees of these
+papers seldom raise. It was built for a different job; this measures what that job leaves out.
+
 ### Inference test (`inference/`, `infer_judge.py`)
 
 For the 13 dev2 papers with an accepted version and a matching v1, a subagent ran steps 1 and 3

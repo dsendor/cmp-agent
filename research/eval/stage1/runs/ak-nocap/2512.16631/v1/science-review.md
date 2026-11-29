@@ -1,0 +1,33 @@
+A. Must address
+
+1. The Wigner-polaron assignment, which the title and abstract rest on, is not uniquely established, and the paper's own data are in tension with it. Fit to the n^{3/4} law: the paper presents the WP–AP splitting as "a direct measure of the characteristic phonon frequency of the Wigner crystal" (p. 4). The evidence is a one-parameter n^{3/4} fit (Fig. 2d), and its prefactor is ~1.5× off from the minimal model. The text concedes that "the power law cannot be unambiguously extracted": a linear fit works equally well with a ~7 meV zero-density intercept (Fig. S4). The SI adds that "none of these effects can … explain the large zero-density AP–WP splitting implied by the intercept" (SI p. 2). The density dependence therefore does not distinguish a phonon sideband from other density-dependent satellites. No alternative assignment is tested: higher trion or exciton–electron bound states, Rydberg-related features, or features from the inhomogeneous density landscape. WPs survive optical melting: in Fig. 4b and Fig. S10, the umklapp feature (the paper's WC order parameter) is nearly gone, yet the WP features "remain robust" at 4000–8000 nW. If WPs are AP states dressed by crystal phonons, their persistence after the umklapp signal vanishes needs explaining. The paper calls this an "intriguingly different response" (abstract, p. 6) and leaves it unresolved. WPs vs. density and temperature: the paper never shows whether the WP features vanish at the same n_c as the umklapp peak. In Fig. 2d the dashed lines stop near V_t ≈ 1.2–1.3 V, and the corresponding density is not stated. In the temperature series, WP features are labelled at 5 K but not at 10 K (Fig. S7b), while umklapp survives to 15 K. This is not discussed. Taken together, the umklapp signal is reasonably supported as a WC signature by close analogy with prior MoSe₂ work. The identification of WP_T/WP_S as WC-phonon sidebands is a plausible interpretation that rests mainly on a companion theory by the same group, not a demonstrated one. The title's "reveal Wigner crystal dynamics" claims more than this.
+
+2. The "melting" densities and the optical-melting curve depend on an arbitrary intensity threshold. How n_c and n* are set: both are defined where |dR_C/dV| drops below a hand-chosen contrast value: "−0.005 to −0.0065" for optical melting (Methods, p. 14) and "−0.005/+0.005" for thermal melting (Fig. S8). Signal weakening is not separated from loss of order: the umklapp amplitude can fall through broadening, lower RP oscillator strength, photo-induced inhomogeneity or reduced contrast, without any loss of crystalline order. The analysis does not separate these. What depends on the threshold: the quantitative results in Fig. 4c (critical density vs. exciton density), Fig. S8 (T_m ≈ 25 K) and the r_s ≈ 12 melting estimate all depend on this choice. There is no sensitivity analysis and no fitted umklapp amplitude or linewidth vs. power. Exciton-density axes: the axes in Fig. 4c come from a rough estimate: absorbance "10% for example", a lifetime Γ taken from the literature, and bracketing between pure-bright and pure-dark limits. The paper itself concludes that bright excitons alone are "unlikely to melt the WC" and that the dark-exciton estimate is "still lower than n_c" (p. 6). Mechanism and wording: the paper is candid that the mechanism is unknown. Even so, the abstract and the section heading present "optical melting" as demonstrated. "Optical suppression of the umklapp signature" would be the strictly supported statement.
+
+C. Minor
+
+3. Spin control is not specific to the WC. "All-optical control of spins in the Wigner crystal … well above the magnetic ordering temperature" (abstract) is resident-electron valley pumping, which is already known in electron-doped WSe₂ (Refs. 53, 54). The new content is the selective enhancement of WP_T vs. WP_S (Fig. 3d). This supports the WP–AP pairing but shows nothing specific to WC spin order. The degree of electron polarization is not quantified.
+
+4. "Ultrafast." The abstract and conclusion invoke "ultrafast optical control of … quantum phase transitions". No time-resolved (pump–probe delay) measurement is reported; the pump is a 200 ps quasi-CW pulse train. This is vision rather than result, but it reads as a claim.
+
+5. Exciton mass uncertainty. m_X is given as "(0.85 ± 0.8) m₀" (p. 4). This is presumably ±0.08; as written, it makes the agreement claim meaningless.
+
+6. Laser heating. The argument rests on an unchanged 1s energy (Fig. S9). The authors note that electronic temperature could exceed lattice temperature, which leaves heating of the electron system open.
+
+7. Disorder. The melting r_s ≈ 12 is well below clean-limit theory (~30). This is attributed to disorder without independent characterization (e.g., linewidths across devices or spatial maps). It also bears on whether the umklapp feature reflects long-range order or local correlations.
+
+8. Density calibration. The ~10% uncertainty from ε_hBN (3.5 vs 3.1) is stated. The doping-onset determination (Fig. S11) and the single-gate vs. dual-gate procedure are described only loosely; Methods says "single-gate scan" but gives a dual-gate formula.
+
+9. Device statistics. The number of devices and spatial locations measured is not stated. All figures appear to come from one device, and reproducibility across samples is not shown.
+
+10. Error bars. The error bars in Fig. 4c and Fig. S9 are not defined; Fig. S9's are additionally "increased by a factor of 2 for clarity". There are no fit uncertainties for the parameter a in Fig. 2d.
+
+11. Methods inconsistencies. The CW exciton-density formula mixes symbols: it uses Γ for lifetime and α for absorbance, but the text around it is garbled. The pump wavelength range (650–800 nm) is said to lie "below the free-carrier bandgap", but its overlap with the exciton resonance is not quantified.
+
+12. Typos and language. "donate" for "denote" (Fig. 1 and Fig. S6 captions); "the Wigner polarons experience remain robust but experience …" (p. 6); "spin-³⁹, ⁵⁶, ⁵⁷" (a word is missing, p. 6); "arXiv:250910624" (Ref. 7); Ref. 41 has no arXiv number.
+
+13. Data and code. Source data are "provided with this paper"; other data are available "upon reasonable request". No analysis code is released; the peak-extraction and threshold procedures would need it.
+
+14. The theory supporting the central interpretation is only a one-page sketch in SI §1.
+
+15. Independent validation: the interpretation is checked against the authors' own companion theory (Ref. 41, shared co-authors) and against literature values. There is no second device, independent probe (e.g., STM, transport, THz) or independent theory group's calculation.

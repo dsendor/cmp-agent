@@ -1,0 +1,29 @@
+A. Must address
+
+1. Extrinsic causes of the ~2% anisotropy are not ruled out. The central observable is a direction-dependent difference in QPI wavevectors. The paper puts it at 1.4–2.2% of |Q_Bragg| (Supp. Table 1, cited on p. 6). Effects of this size are exactly what STM-specific artifacts and extrinsic strain produce: (a) piezo drift and creep, or residual non-orthogonality of the scan frame; (b) tip anisotropy, which also redistributes Fourier intensity among symmetry-equivalent peaks; (c) uniform uniaxial or shear strain in the crystal from mounting or cleaving. This produces a genuine l = 2 Fermi-surface distortion whose director can point at any angle to the lattice. That is precisely the "cos(2θ + φ) with generic φ" form the authors use to define chirality (Discussion, p. 12). Methods says an affine (Lawler–Fujita-type) correction is applied to the Bragg peaks "in Figs. 2b and 4d" only. It is not stated whether the quantitative q-extraction behind Fig. 3 and Supp. Tables 1–2 used corrected or raw maps. The paper reports no scan-angle rotation, no repeat after a tip change, no comparison of the same area with different tips, and no estimate of strain. The opposite-chirality region "several hundred nanometers away" (Fig. 2g, Ext. Fig. 1) is a useful partial control. Two areas, however, cannot separate intrinsic domains from local strain or drift that varies between areas. There is also a surface question. The measurements are on an Sb-terminated surface prepared by moving Cs adatoms away with the tip, and the same group has reported symmetry-breaking surfaces in this material (Ref. 21). The bulk interpretation ("Fermi liquid state") is not argued against a surface-only origin. Until these controls are shown, the main conclusion cannot be fully trusted.
+
+2. The "parent state" claim (title, abstract, Fig. 4f) is inferred, not measured. All data are taken at 0.4 K, with some at 4 K (Methods; Figs. S2–S3). No measurement above T_CDW, or anywhere near the proposed T*, is shown. T* ≈ 174 K comes from converting a ~15 meV mean splitting into a temperature (Discussion, p. 10). This is an order-of-magnitude scale, not an onset temperature. The step "the x = 0.15 sample has the distortion without CDW, so the undoped compound's CDW descends from it" also assumes that Ti substitution leaves the relevant correlations unchanged. Ti also adds disorder and changes carrier density. The torque data of Ref. 35 are cited in support, but they are an external, different-sample result. The data support "C6- and mirror-breaking QPI at low temperature across several dopings." They do not support "discovery of the parent state" from which the CDW and superconductivity descend.
+
+3. The superconducting claim overreaches. The text calls the B-QPI results "strong evidence for a chiral-nematic SC ground state" (p. 11), and the abstract claims a "direct transition from the parent state to a chiral-nematic superconducting state." The stated evidence is only that the Bogoliubov QPI at subgap energy "closely resemble[s] those of the normal state" (Ext. Fig. 5). That is what one expects if the normal-state Fermi surface (distorted for whatever reason) is simply inherited. It says nothing about whether the pairing gap or order parameter itself breaks the mirrors. The "transition" between the two states was also not measured as a function of temperature. Only maps at 0.4 K and 4 K are cited.
+
+4. The statistical significance of direction dependence is not shown in the main text. Velocities are quoted with six significant figures (e.g. v_1,s^DFT = 3037.36 meV/|Q_Bragg|, v_1,F = 4928.84 / 5115.95 / 4350.17). Mass ratios (1.23, 1.19, 1.40) and (1.63, 1.97, 2.35) are given without uncertainties in the text. In Fig. 3c–d the error bars on q are a visible fraction of the separations between the three directions, and the low-energy linear-fit window is not specified. The orderings that define "handedness", such as v_1,s^III < v_1,s^I < v_1,s^II, therefore cannot be judged from the material provided. Supp. Table 2, which apparently contains this, was not available to me. The number of samples, fields of view and tips per doping is not stated.
+
+C. Minor
+
+5. The model is underspecified. The value of η, how η and φ were chosen (fit or by eye), and any goodness-of-fit measure are not given. "Well describe[s]" (p. 6) rests on visual comparison of Fig. 2a with Fig. 2f. The DFT used the virtual crystal approximation without SOC, and the k-mesh is not given.
+
+6. "Chirality" here means only that the nematic director is misaligned with the crystal mirrors (an l = 2 distortion at φ ≠ nπ/3). The authors note that it does not imply time-reversal breaking (p. 11). Still, linking it to the "chiral CDW" literature (abstract; p. 10) mixes this 2D point-group notion with the 3Q chiral-CDW notion. These should be kept apart more carefully.
+
+7. The CDW peak intensity ratio 2.6:1.2:1.0 (Fig. 4c) is offered as evidence of handedness. STM Fourier intensity ratios are strongly tip- and setpoint-dependent.
+
+8. Errors in references and cross-references. Ref. 37 (a roton-superconductivity preprint) is cited for the crystal structure. Refs. 17 and 34 are identical. Fig. 4 caption says "1a0 × 4a0" where the text says "4a0 × 1a0".
+
+9. Typos and wording: "concertation", "mirror arises", "stochiometric", "B.W..", and "genetically engenders" (p. 4).
+
+10. Promotional language that the evidence does not need: "unprecedented" (pp. 4, 10), "it is both intriguing and exciting", "novel", "marking significant advances".
+
+11. The abstract states contested points as fact. Chiral superconductivity and a TRS-breaking chiral CDW are presented as established.
+
+12. No data-availability or code-availability statement. No raw maps or analysis scripts are offered.
+
+13. Missing: the Ti concentration measurement and its spread; the Lorentzian-fit and background-subtraction procedure (Fig. S1 is not included).

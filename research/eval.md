@@ -331,6 +331,16 @@ extracted by Claude Code subagents (921 first-round concerns), accepted versions
   *Must address* first → accepted (15 papers): 3.87 → 3.27, 2.33 → 0.67, 5.20 → 4.47, **3.13 →
   1.80** (2 of 15 accepted at zero). dev2 complete (22 papers): v1.2 54.9 / 80.3, A precision 78.3
   (v1.0 × 3: 54.9 / 80.7, 80.4). Default kept.
+- **A published referee prompt (2026-11-28).** [akhmerov/papers-to-end-all-papers](https://github.com/akhmerov/papers-to-end-all-papers)'s `review-v2.txt` (CC BY 4.0), copied to
+  `eval/stage1/engine-akhmerov/` and pointed at the local PDF of each version, run once per version
+  on all 86 (`akhmerov.py`, headless Opus 5.5, prompt alone), as published and without its 400-word
+  limit; a second session put major issues under A and minor under C for the judge. Recall strict /
+  lenient: dev2 16.4 / 32.3, test2 13.6 / 32.4 (v1.2: 54.9 / 80.3, 60.1 / 84.5); tier A precision 82.2,
+  90.2. No-cap variant judged on 10 test2 papers before the Gemini cap: 32.2 / 57.4 (v1.2 on the same
+  10: 68.1 / 87.9). It raises 8 to 14 items against v1.2's 26, and per item it matches about as
+  often as one v1.0 run, so the gap is the number of real concerns found. No accepted version (0 of
+  32) gets zero major issues. Judge cost about $5 plus the no-cap partial. To do: judge the other 33
+  no-cap papers when the Gemini budget allows (`judge.py <set> ak-nocap --eligible`).
 - **What did not work:** headless `claude -p` runs (`eval/stage1/drive.py`) failed on an expired
   CLI sign-in, so all 300-odd runs went through in-session subagents, 20 at a time. The v1.1
   verdict line says "major revision" for 8 of 15 accepted test2 versions.

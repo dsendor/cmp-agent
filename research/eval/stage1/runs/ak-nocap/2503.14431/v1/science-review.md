@@ -1,0 +1,23 @@
+A. Must address
+
+1. The expansion's range of validity versus the "tomographic regime" it is meant to describe, and the strength of the "past theories are inapplicable" framing. The expansion is in k_e at fixed k_o, and the corrections carry factors of k_e·k_o and √(k_e k_o) (Eqs. 3, 5, 7, 11). The paper's own Discussion says the tomographic regime is where ℓ_o ~ (T_F/T)^4 grows much faster than ℓ_e ~ (T_F/T)^2. In that limit k_e k_o is not obviously small, and the layer width √(k_e k_o) can approach the channel width. The paper does not state when the O(k_e) truncation fails as k_o grows. The headline comparison in Fig. 1(d) illustrates this. It uses k_e = 0.1 and k_o = 2, so √(k_e k_o) ≈ 0.45, which is comparable to the channel half-width of 0.5. The two edge layers therefore overlap, outside the stated asymptotic separation. Agreement with numerics there is good, but that is one parameter set. The paper reports no systematic error-versus-parameter study, such as error as a function of k_e at fixed k_o, or as a function of k_o. This bears directly on the framing. The abstract and introduction say the Stokes–Ohm description is "fundamentally limited and does not describe electron flows in the degenerate regime," and that "past hydrodynamic theories are inapplicable." The derivation itself recovers Stokes–Ohm with no-slip boundaries at leading order, O(k_e^0) (Eq. 14, and the text after Eq. 15). The new physics enters as corrections of relative size O(k_e) and O(k_e k_o). What the evidence supports is that these corrections are parametrically larger than in a classical gas and matter quantitatively at experimentally relevant Knudsen numbers. That is a real result, but it is narrower than "inapplicable." Its practical size depends on exactly the k_e k_o range whose validity is not mapped.
+
+C. Minor
+
+2. Numerical method not specified (reproducibility). The method behind the "numerical solutions to the linearized Boltzmann equation" (Figs. 1c–e, and ΔR_xy^num = 0.19) is not described. There is no discretization, angular-harmonic truncation, convergence check, or code. These numerics are the only check on the asymptotics, so this matters for independent reproduction.
+
+3. Layer functions not reproducible from the text. The tomographic layer functions 𝒴_0, 𝒴_1, 𝒯_0, 𝒯_1 are obtained by numerically solving Eq. (16), but they are shown only graphically (Fig. 2). The far-field (χ → ∞) matching condition, the solver, and any tabulated values are not given. Anyone wanting to use Eqs. (3)–(5) quantitatively must re-derive and re-solve Eq. (16). The authors also defer the general-geometry analysis to Ref. [31] ("presented elsewhere").
+
+4. Hall-resistance conclusion rests on one point. The conclusion that ΔR_xy "does not provide an accurate avenue" for the Hall viscosity (Hall-resistance section) rests on a single parameter point (k_e = 0.025, k_o = 5, G → ∞, 1/r_c = 0.02). At that point the asymptotics give +0.20 and the numerics give +0.19. A scan over 1/r_c or k_e would make the sign reversal relative to Eq. (9) more convincing.
+
+5. Heuristic prefactor in Eq. (5). The strong-field factor 1 + (2k_e/r_c)^2 is "also include[d]" by hand, citing the known viscosity reduction, rather than coming out of the O(k_e) expansion. The resulting curve in Fig. 1(c) is therefore partly heuristic. The text should say clearly which features of the non-monotonic conductance follow from the expansion.
+
+6. Clean limit only. The conductance formula is given only for G → ∞. The proposed experimental signature (a minimum at R_c ~ ℓ_o, then an increase at R_c ~ ℓ_e) is not shown at finite Gurzhi number. It is also not estimated for any real device, even though the paper claims it is "readily detectable."
+
+7. Collision model. The model uses one odd-mode rate for all odd harmonics. Refs. [16–18] show that real odd-mode rates depend on m. The paper criticizes "dual relaxation-time" descriptions while itself using a simplified relaxation model. Its sensitivity to this choice is not discussed.
+
+8. Unsupported attribution. The paper attributes the discrepancy with Gurzhi et al.'s R_c^{-1/3} scaling to that work being "qualitative." This is asserted, not shown.
+
+9. Notation and presentation slips: ℓ_0 versus ℓ_o in the Discussion. The text after Eq. (15) refers to "the '1' in Eq. (15c)," but the term is in Eq. (15b). "Lorentzian of width 3k_o/r_c" is imprecise; as a function of 1/r_c the width is ~1/(3k_o). "Fig 1(b)" is missing a period. The Fig. 1(c) caption's "scale of the inverse cyclotron radius for the reduction" is awkwardly phrased.
+
+10. The Methods section is compressed. A reader cannot follow the matched-asymptotic steps (especially the O(k_e) layer problem) without significant re-derivation.

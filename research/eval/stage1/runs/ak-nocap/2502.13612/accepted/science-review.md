@@ -1,0 +1,25 @@
+A. Must address
+
+1. The central inference, "spin fluctuations are the primary pairing glue", rests on a correlation between T_c and a fitted parameter that depends on the model. g(x) is not a coupling constant. It is a relative prefactor in a phenomenological ansatz, normalised to 1 at x = 0.159 (Extended Data Table 3). The introduction frames the work by analogy to λ_ph ≈ λ_tr in phonon superconductors. Yet no λ is extracted, and no estimate shows that the inferred coupling could give the observed T_c, for example through an Eliashberg- or McMillan-type calculation. Statements such as "the effective coupling parameter for superconductivity in LCCO" (p. 5, main text) and "identifies low-energy spin fluctuations as the primary pairing glue" (Abstract) therefore go beyond what a monotonic co-variation of g(x) and T_c can establish. The co-variation of the T-linear coefficient A₁ with T_c in LCCO was already known (ref. 10; Fig. 1 inset). For S2, g(x) is taken directly from A₁ (Extended Data Table 3 caption), so roughly half the doping range adds no MR-based information beyond that known result. The new ingredient is the assignment of the T-linear scattering to an anisotropic, hotspot-centred channel, and that assignment rests on issue 2.
+
+2. Spin versus charge scattering is decided by a semi-quantitative Hall argument, not by a joint fit. The authors state that "from MR alone, it is not possible to deduce whether spin or charge fluctuations are the dominant source" (p. 4; Fig. 4b vs. 4c). The discriminating Hall analysis has several limits: it uses the low-field Jones–Zener expansion; it uses a simplified Fermi surface (Eqs. 6 and 7, with the antinodal velocity "flattened"); the CVC enhancement is a Gaussian with hand-chosen width σ = 0.07, and its 1/(1−ε²) prefactor is dropped (Eq. 12); the anisotropic term for the Hall simulations is changed from the MR ansatz to Γ₀ + Γ_HS + Γ_N, peaked at the nodes (Extended Data Fig. 6d); the result is a single number at one temperature (R_H = 4.3 × 10⁻¹⁰ m³ C⁻¹), compared qualitatively with Hall data from other films measured at 14 T (Extended Data Fig. 4; refs. 27 and 29). The Hall data were not measured on S1 or S2. The authors call this "semiquantitative" (Methods), but the main text and the Abstract treat its outcome as settled ("Taken together with the identification of (π,π) scattering…we conclude…", p. 5). The claim that charge-driven scattering cannot produce a falling R_H(T) rests on the authors being "unable to find" such a simulation (Methods), not on a systematic exclusion.
+
+3. Fit uniqueness and uncertainty are not quantified. The full H- and T-dependence is simulated only at x = 0.159 (Fig. 4; Extended Data Table 2). For the other S1 channels, the single parameter g(x) is tuned to match two numbers: ρ(0, 40 K) and Δρ/ρ(20 T, 40 K) (Fig. 5a,b). Several choices are described as "somewhat arbitrary", and the evidence that the chosen forms are best is "extensive analysis" that is not shown (p. 4). The choices are: the sin¹² profile of β(φ); assigning the same β(φ) to both the T and T² terms "for simplicity"; fixed hotspot height and width. No goodness-of-fit measure, parameter uncertainty or error bars on g(x) are reported. The simulated derivatives in Fig. 4b(iv) saturate more strongly than the data in Fig. 4a(iv). The authors acknowledge that the persistent H-linear MR at low T, which motivates the hotspots, is not understood (Methods, last section).
+
+C. Minor
+
+4. Resistivity scaling. S2 resistivities are rescaled by a factor of 1.5 to match S1 below 70 K (Methods; Extended Data Fig. 1a). The resulting uncertainty in absolute A₁ and in the fitted scattering rates is not discussed.
+
+5. Doping inhomogeneity. The combinatorial composition gradient within a channel (Δx ≲ 0.003) could itself produce H-linear MR. The authors raise this possibility (Methods, refs. 68 and 69) but do not estimate its size.
+
+6. Notation. In β(φ) = sin¹²[2(φ ± (π/4 − HS))], "HS = 0.48" appears without units or definition (p. 4).
+
+7. Undocumented model search. The statement that the best fits occur when the maxima of β(φ) and τ_HS⁻¹ coincide is asserted without the comparison being shown.
+
+8. Scope of the claim. The claim is extended from overdoped LCCO to "all n-type cuprates" (p. 3) without data on other compounds. The doping range is also only the superconducting dome above optimal doping.
+
+9. Supplementary material. Key supporting material (the SCTIF details, Supplementary Figs. 1, 3 and 5) sits in the Supplementary Information, which the PDF does not include. The main text depends on it.
+
+10. Speculative discussion. The p-type versus n-type discussion (p. 5, around ref. 32) is speculative and is offered as a conclusion ("implies that the higher T_c values in the latter cannot be simply due to an enhanced coupling"). It rests on the absence of a Boltzmann parameterisation for hole-doped cuprates, which is a negative result about modelling.
+
+11. Reproducibility across samples is limited to the x = 0.159 overlap between S1 and S2 and to agreement with earlier, non-combinatorial films (Extended Data Fig. 4a; ref. 21).

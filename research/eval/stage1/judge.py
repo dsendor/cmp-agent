@@ -108,6 +108,8 @@ def main():
     ap.add_argument("--parallel", type=int, default=3)
     ap.add_argument("--review", default="science-review.md",
                     help="the review to judge, relative to the version folder; runs/r1.md is standard mode")
+    ap.add_argument("--eligible", action="store_true",
+                    help="judge only papers that count toward recall (reviewed_matches_v1 yes), to save judge cost")
     a = ap.parse_args()
     load_env()
     model_name = run.CFG.get("main_judge", "gemini")
@@ -115,6 +117,9 @@ def main():
     pids = json.loads((EVAL / "referee" / "split.json").read_text())[a.set]
     jobs = [(pid, HERE / "runs" / a.arm / pid / "v1") for pid in pids]
     jobs = [(p, f) for p, f in jobs if (f / a.review).exists() and (run.REF / p / "referee.json").exists()]
+    if a.eligible:
+        jobs = [(p, f) for p, f in jobs
+                if json.loads((run.REF / p / "referee.json").read_text()).get("reviewed_matches_v1") == "yes"]
     print(f"{len(jobs)} reviews to judge", flush=True)
     with ThreadPoolExecutor(a.parallel) as ex:
         list(ex.map(lambda j: judge_one(prov, model_name, *j, review=a.review), jobs))
