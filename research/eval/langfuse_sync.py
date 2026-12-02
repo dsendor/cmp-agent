@@ -244,6 +244,13 @@ STAGE1_RUNS = [  # (set, arm folder, review file, run name, description)
     ("test2", "t1.2", "science-review.md", "stage1-test2-v1.2",
      "Held out. Reviewer v1.2 (the default since 0.8.0): the same three v1.0 runs re-merged and re-tiered."),
 ]
+for _st in ("dev2", "test2"):  # the published referee prompt of akhmerov/papers-to-end-all-papers (engine-akhmerov/)
+    STAGE1_RUNS += [
+        (_st, "ak", "science-review.md", f"stage1-{_st}-akhmerov",
+         "akhmerov/papers-to-end-all-papers review-v2.txt, as published (local PDF, 400-word limit), one run."),
+        (_st, "ak-nocap", "science-review.md", f"stage1-{_st}-akhmerov-nocap",
+         "The same prompt without its 400-word limit, one run."),
+    ]
 
 
 def stage1(lf, only=None):

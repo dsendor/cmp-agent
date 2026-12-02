@@ -76,6 +76,11 @@ above. Details: [`research/eval/stage1/README.md`](research/eval/stage1/README.m
   held-out test2 it keeps three merged runs' recall (60% against 62%, 85% against 83% with
   partial matches), with *must address* items slightly more accurate and 1.8 per accepted
   version instead of 4.5. dev2 showed the same ([details](research/eval/stage1/README.md)).
+- **Against a published referee prompt** ([akhmerov/papers-to-end-all-papers](https://github.com/akhmerov/papers-to-end-all-papers),
+  a careful short-assessment prompt by a condensed matter physicist, same model): on the held-out
+  test2 it finds 14% of the referees' concerns as published and about 32% with its 400-word limit
+  removed (10 papers); v1.2 finds 60% (68% on the same 10). Its few major issues are precise (90%),
+  but it raises a third as many concerns ([details](research/eval/stage1/README.md)).
 - **Inferring the referees' requests** from what changed between versions, with the reports
   hidden: 77% of inferred requests are real, and 64% of real concerns are found (80% of those
   answered with new data). This is what the revision comparison (`/referee-preview:compare`)

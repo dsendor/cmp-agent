@@ -1,0 +1,29 @@
+A. Must address
+
+1. The claim of "quantitative agreement" with first-principles calculations is not supported as stated. The abstract says "the measured dichroism is in quantitative agreement with first-principles calculations". The evidence is Fig. 4f–h. There, CD contrast in arbitrary units is plotted against the computed J·e_q on a separate axis with its own scale. The paper does not say how the two axes are scaled relative to each other, or whether a fitted scale factor is used. Each panel has only four φ points, all in a window of about 1.4–2.1 rad, with large error bars. The agreement shown is therefore in sign and trend over roughly one sign change, not in magnitude. At least one point is visibly off the curve (the φ ≈ 2.1 point in Fig. 4f). The text itself says no reliable first-principles calculation of the electron–phonon RIXS cross-section exists ("are non-trivial to define…not yet available", p. 4). It also says the mode assignment rests on "perfect qualitative agreement" with mode effective charges. Given this, "qualitative" or "consistent in sign and φ-dependence" would describe the evidence. "Quantitative" does not. The "g-wave" label is also inferred more than shown. A four-fold sign-alternating pattern is assumed from symmetry (Fig. 4c–e) and sampled over less than one period, at a single q_z.
+
+2. Assigning the field-switched CD to phonon angular momentum depends on excluding other field-dependent contrast, and the exclusion is only asserted in the main text. Section "Reversible switching" says: "Because we have shown that other sources of circular contrast are negligible, the CD that switches under the application of external electric field must arise from the phononic subsystem". The supporting evidence (the birefringence analysis in Supplementary Fig. 8, the CD measured over the whole spectrum, any control sample or non-switching region) is not in the main paper, so I cannot check it here. Plausible confounders include: field-induced changes to the elastic and quasi-elastic line, or to the O 2p orbital polarization, which might be read as phonon CD near zero energy loss given 30 meV resolution; piezoelectric strain or small sample/footprint shifts between polarity states; residual birefringence that depends on the domain state. The switched features are about 0.1 a.u. on spectra of about 1 a.u. (Fig. 3). They are Savitzky–Golay smoothed, and many points lie within about 1 s.d. of zero. The paper gives no significance figure (for example a χ² of the switched difference against zero, or a null measurement with no field reversal). A control would strengthen the central conclusion directly: a spectrum taken with the same field at both helicities, or at a high-symmetry q where PAM should vanish.
+
+3. The energy resolution limits the mode-resolved claims. The field-switching scans have about 30 meV resolution (Methods). The high-resolution scan has 15 meV. Even so, the switched contrast is attributed to individual modes at 11, 38 and 100 meV, with integration windows I–III (Fig. 4a). The 11 meV mode lies within the elastic line at this resolution, and the text puts the strongest contrast "around 20, 40 and 100 meV". At 100 meV the paper itself notes that the phonon energies are "limited to ~100 meV" and that features at higher energy are presumed multiphonon. The robust statement is a sign-switching CD over broad energy windows. The one-to-one mode assignment, and the "quantitative" comparison that rests on it, are interpretive.
+
+4. The paper does not directly demonstrate the abstract's "non-volatile" and "robust" claims. All RIXS measurements were taken with a ±0.2 V holding bias applied (Methods, "Ferroelectric switching in RIXS"). The paper reports no zero-bias retention measurement and no count of switching cycles or devices. Non-volatility of BTO polarization itself is well established, but here it is inferred rather than measured for the phonon signal. I list this as borderline major and minor-to-major for the framing.
+
+C. Minor
+
+5. Error-bar definitions are inconsistent. The Fig. 3 caption says s.d. "reflects Poisson counting statistics". Methods says "the error bars in an RIXS spectrum are the standard deviation of individual scans". Fig. 4 uses Gaussian propagation over the integration windows. The paper should state which applies, and whether the 16 repeats are independent switching cycles.
+
+6. Sample count is not stated. The paper does not say how many membranes or devices were measured. Reproducibility across samples is unclear.
+
+7. The DFT structure is called "hexagonal" (Methods: "hexagonal lattice constants of a = 3.99 Å and c = 4.11 Å"). It should be tetragonal. Computed c = 4.11 Å against experimental 4.03 Å, a 2% overestimate of tetragonality, is not discussed. This may matter for mode energies and for the magnitude of J·e_q.
+
+8. Data availability is partial. The raw ESRF data "will be available upon publication", and ref. 56 is dated 2028. Derived and computational data are on Zenodo. No analysis scripts are mentioned: the SG smoothing parameters, the Lorentzian elastic-line fit, the integration windows, and the PAM projection code.
+
+9. Typos and wording. "comparable to the that seen in LiNbO3". "CD is observed to be ~5% of total signal" (the printed "-5%" is ambiguous). Fig. 3's "n = 16 independent experiments" is repeated in two forms in the caption.
+
+10. The comparison to LiNbO3 (ref. 20) is only nominal. It is not used as a quantitative reference for the size of the CD.
+
+11. The Discussion's forward-looking applications (neuromorphic computing, phonon–magnon reservoirs, "phonon Einstein–de Haas effect") go beyond the data. They are clearly framed as outlook.
+
+12. Missing or unclear: the elastic-line referencing (the carbon-tape procedure is described only briefly).
+
+13. The gyrotropic analogy (Eqs. 3–4) is presented by analogy and is not derived for RIXS.

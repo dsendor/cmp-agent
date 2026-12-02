@@ -1,0 +1,29 @@
+A. Must address
+
+1. The central contrast rests on one flake per condition, with an unmatched thickness series and no reported reproducibility. The main claim, that 4L on Au differs qualitatively from 4L on Al₂O₃, compares exactly two flakes. The paper does not say whether other flakes, or other spots on the same flake, were measured, or whether they gave the same behaviour (Results, pp. 7–13; Methods). The thickness series also does not match across substrates: 7L/4L on Al₂O₃ versus 18L/6L/4L on Au. So the 6L/Au broadening has no Al₂O₃ counterpart. Already on Al₂O₃ the 4L flake shows a ~15% T_c reduction compared with 7L. That means T_c depends steeply on thickness near 4L, so a one-layer miscount or local thickness inhomogeneity could matter. Thickness verification is deferred to the missing Supplementary Note 3. The uncertainties quoted for T_c are half-spacings of the temperature grid (p. 8) or a 15%-of-maximum window (p. 13). They are not sample-to-sample or fit variance. With n = 1 per condition, the claimed "over 100 K" substrate effect is suggestive but not statistically established.
+
+2. The excitonic interpretation and the "≥100 K excitonic contribution" are inferred, not measured, and plausible non-excitonic explanations are not excluded. The paper attributes the Au-induced suppression to charge transfer and screening (p. 15). It concludes that the results "establish an excitonic component" (p. 16) and "confirm the existence of excitonic effects that drive the phase transition" (p. 16). No direct probe of charge transfer is presented: no carrier density, no work-function argument with numbers, no gap measurement, no calculation. The two substrates also differ in more than conductivity: Au is thermally evaporated directly onto Ta₂NiSe₅, while Al₂O₃ is grown by ALD at 100–150 °C before Au is added. The interfaces therefore likely differ in strain, chemistry, Au interdiffusion, roughness and thermal contact. The transition is known to be strain- and pressure-sensitive (refs. 7, 14–17). The paper uses the sharp 4L/Al₂O₃ transition to exclude oxidation (p. 15). That control does not exclude Au-specific strain or interfacial reaction. The step from "the quasi-elastic peak vanishes while max(−1/q) drops only 17%" to "Au primarily weakens electron-hole rather than electron-lattice interactions" (p. 15) assumes the two Raman observables cleanly separate those interactions. That premise is contested in the cited literature (refs. 54 vs 55, and ref. 36). The authors themselves note that a gate-tuning study (ref. 60) reaches a different conclusion (p. 16). The quantitative statement that excitonic mechanisms account for "at least 100 K" of T_c treats the interfacial-layer suppression as a full removal of excitonic contributions. It is also anchored to the 4L/Au T_c^avg, which is itself a heuristic estimate (issue 3). The data support "an Au substrate strongly lowers and broadens the transition in 4–6L flakes". The mechanistic and quantitative excitonic conclusions are reasonable hypotheses, not established results.
+
+3. The T_c^avg values for the Au flakes, including the headline "reduced by over 100 K", come from an ad hoc broadening estimate. For 6L and 4L on Au, the first kink lies at 250 K and 220 K. The second kink is "roughly" placed at 150 K and 120 K (p. 10). The ±40 K width is then deduced by assuming the 60 K gap between kinks seen in the sharp flakes is intrinsic, and attributing the excess (100 K − 60 K) to broadening. The paper calls these "crude estimates" (pp. 10, 13), which is appropriate. For 4L/Au there is no electronic T_c at all, because the quasi-elastic peak is undetectable (Fig. 4T). The abstract says T_c is "reduced by over 100 K". That reduction strictly applies to the inferred interfacial layers, not to a measured quantity: the measured first-kink temperature of 220 K is ~106 K below bulk, and T_c^avg = 220±40 K. The layer-resolved T_c gradient (Fig. 5B inset) is a model consistent with the data. The paper does not resolve it experimentally.
+
+C. Minor
+
+4. Supplementary Notes 1–3 (azimuthal mode assignment, additional structural analysis, AFM thicknesses) are referenced but not included in this version. Key supporting evidence, especially the layer counts, cannot be checked.
+
+5. Raman acquisition details are incomplete: no spot size, objective, integration times, cryostat model, or whether all temperatures were measured on the same spot. Smoothing parameters are given only as ranges (σ = 1–2 cm⁻¹, 10–15 K; Methods p. 18), and the second-derivative peak positions in Fig. 3P–T depend on them.
+
+6. Laser heating was checked via the Stokes/anti-Stokes ratio (p. 17), but the resulting corrections, and any substrate dependence (Au vs Al₂O₃ thermal sinking), are not reported.
+
+7. Fano fits (Eq. 1) are made over 20–80 cm⁻¹ with no background term. The fit range relative to the A_g(o1)* leakage mode and the residuals are not shown. The "error bars smaller than symbols" (Fig. 4 caption) are fit errors only.
+
+8. The Fig. 4 caption says the dashed guides are in "(H) and (J)", but the text (p. 11) and the figure place them in H and I.
+
+9. Typo: "exctonic" (p. 3).
+
+10. The date line says "December 16, 2025", while the arXiv stamp is 13 Dec 2025. This is trivial.
+
+11. Data availability says only "will be made available online" (p. 24). No repository is given.
+
+12. "All-dry exfoliation and transfer protocol that generalizes substrate engineering for strongly correlated vdW materials" (abstract; p. 16): shown for Ta₂NiSe₅ only, on two substrates. Generality is asserted, not demonstrated.
+
+13. Independent validation: structural (phonon onset) and electronic (quasi-elastic peak) T_c values are cross-checked against each other within the same Raman data (Fig. 5). There is no independent technique (e.g., transport, XRD, ARPES/STS) and no theory calculation.
