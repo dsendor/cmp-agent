@@ -1,6 +1,6 @@
 # Writer-mode reviewer skill: MVP plan
 
-*AI only. Written 2026-10-29 for David. It replaces Bill's Notion page "Claude instructions:
+*AI only. Written 2026-10-29 for David. It replaces the Notion page "Claude instructions:
 lock the reviewer, run ship checks, build the review dashboard" where the two differ, and
 keeps the rest of it. Background: `eval/step3-report.md`, `eval/step4-plan.md`, `eval.md`.*
 
@@ -226,7 +226,7 @@ mode (one run or three), date, target journal, the paper's main claims. Per issu
 | M6 | Personal record, `my-style.md`, referee scorecard | small | |
 | M7 | Contribution flow: redaction levels, scrub script, preview, pull request to the feedback repository. Creating the two repositories is David's call | none | David creates or approves the repositories |
 
-**Ship checks** (Bill's Part 2, without ChatGPT), after M1 and before any physicist uses it,
+**Ship checks** (the brief's Part 2, without ChatGPT), after M1 and before any physicist uses it,
 capped at $100:
 
 - test22, run once: plain, prompt D one run, prompt D three runs merged;

@@ -1,12 +1,8 @@
 # Status: what is in progress and what is next
 
 Agents keep this page current. Update it at the end of a piece of work: move finished items
-out, add what you learned that the next session needs. History belongs in git, not here.
-
-## Released
-
-- Version 0.2.0 (`.claude-plugin/plugin.json`): review, apply and contribute commands; the
-  dashboard with triage, walk-through, PDF pane, and an optional version comparison page.
+out, add what you learned that the next session needs. History belongs in git, not here. The
+released version is the one in `.claude-plugin/plugin.json`.
 
 ## In progress
 
@@ -52,9 +48,12 @@ out, add what you learned that the next session needs. History belongs in git, n
   on dev30, the Journal Club run and the stage 1 pilot. Langfuse Cloud removed its v3 API on
   2026-11-19, so the script needs SDK v5 (`langfuse>=5.2`), which needs Python 3.10 or later.
   The Hobby plan allows 100 calls a minute: the script retries on 429 and runs two at a time.
-- **Journal Club run** (`research/eval/jclub/results.md`, 2026-11-22): 12 expert-recommended
-  papers each got 3 to 6 *must address* items (4.2 on average), so the tiers are relative, not
-  absolute. The novelty lane's recurring finding: a priority claim contradicted by the paper's own
+  Prompts are tracked too (`langfuse_sync.py prompts`, 2026-11-28): `engine/<name>` labeled
+  `production`, and the frozen stage 1 copies as `stage1/engine-v<X>/<name>`. Stage 1 runs logged
+  from now on record their prompts in the run metadata; runs logged before do not.
+- **Journal Club run** (`research/eval/jclub/results.md`, 2026-11-22, reviewer v1.0): 12
+  expert-recommended papers each got 3 to 6 *must address* items (4.2 on average), so v1.0's
+  tiers were relative; v1.2's are absolute and have not been run on these papers. The novelty lane's recurring finding: a priority claim contradicted by the paper's own
   references. Four novelty checks were rate-limited by arXiv (run them in sequence) and the lane
   treats companion papers inconsistently.
 - **How evals run from now on** (maintainer's decision, 2026-11-22): Claude reviews and Claude
@@ -68,6 +67,11 @@ out, add what you learned that the next session needs. History belongs in git, n
   public arXiv paper, where it found a cited reference contradicting a priority statement that
   the science review missed. Not yet measured against referees. The project advisor's
   `search.py` and `scripts/arxiv_search.py` are the same script; keep them in step.
+- **Agent tooling** (2026-11-28): agents run the `finish` skill (`.claude/skills/finish/`) before
+  reporting work done; it runs `tools/preflight.py`, which CI also runs on every PR
+  (`.github/workflows/preflight.yml`). `review-change` reviews a branch before merge. Preflight
+  checks names and unpublished titles against `~/.referee-preview/private-terms.txt` (one per
+  line, kept on the maintainer's machine, never committed); until that file exists, it warns.
 - **claude.ai skill bundle** (`skill-bundle/`, `scripts/package_skill.sh`, install guide in
   `claude-ai/README.md`): built, not yet run in claude.ai. The zip in `claude-ai/` is
   committed so users can download it, packaged as a plugin (`referee-preview-claude-ai`; the
@@ -82,10 +86,10 @@ out, add what you learned that the next session needs. History belongs in git, n
   stage 2 (the larger arXiv-to-published corpus), which the inference result supports.
 
 - **Lab notes plugin** (`lab-notes/`, v0.1.0): setup, note, procedure, learn, plot. Not yet tried on a real
-  lab's data. Next: his feedback; eLabFTW export; a hand-annotated messy lab day as the
+  lab's data. Next: feedback from the first lab that tries it; eLabFTW export; a hand-annotated messy lab day as the
   benchmark (`lab-notes/docs/record-format.md` is the format).
 
-- Physicists rate the reviews; run the held-out test papers (`EVALUATION.md`).
+- Physicists rate the reviews; run the held-out test22 papers with v1.2 (test2 is done; `EVALUATION.md`).
 - Measure the presentation and copy lanes.
 - Word (`.docx`) input.
 - A shared record of what has been tried (see the README, "Why this exists").

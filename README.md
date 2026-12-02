@@ -180,7 +180,8 @@ real concerns overlaid: `research/eval/sample/2601.01843/dashboard.html`.
 
 ## Status
 
-Version 0.3, an early release for feedback from working physicists. Known limits: Word
+An early release for feedback from working physicists (the version is in
+`.claude-plugin/plugin.json`). Known limits: Word
 documents are not supported yet (use a PDF); the presentation and copy lanes are not yet
 measured; the measurements so far are judged by an AI model, not yet by physicists.
 

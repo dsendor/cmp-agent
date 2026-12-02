@@ -4,10 +4,26 @@
 > older run notes still say `cmp-assistant/`. The plugin it led to is the root of this
 > repository. Referee text is reused under CC BY 4.0; see `../NOTICE`.
 
-# Lookalike assistant (proof of concept)
+# Research behind Referee preview
 
-*AI only. Built 2026-10-23 from Bill's Notion brief ("Claude Code brief: condensed matter
-lookalike assistant (POC)"). Nothing here is human-checked yet.*
+*AI only. Nothing here is human-checked yet.*
+
+Current work, newest first:
+
+- **Stage 1** (`eval/stage1/README.md`): 54 papers with public referee reports, 32 with the
+  version the journal accepted. It measured recall, tier precision and *must address* items on
+  accepted versions, chose reviewer v1.2 (three runs merged and re-tiered, the plugin's default
+  since 0.8.0) and confirmed it on the held-out test2.
+- **The corpus** (`corpus/README.md`): one DuckDB database of papers, sets, referee concerns,
+  reviews and judge verdicts, rebuilt from the files here and backed up to a private Hugging
+  Face dataset.
+- **The data plan** (`data-plan.md`): what is measured and the three stages, from public referee
+  reports to sensitive data.
+- **The record** (`eval.md`): every experiment, what worked and what did not.
+
+## Earlier work: the lookalike assistant (proof of concept)
+
+*Built 2026-10-23 from the project's Notion brief.*
 
 A small proof of concept of phase 1 on the condensed matter site
 (https://cmp.sendorai.com/): an assistant that knows the known lookalikes in one
@@ -17,7 +33,7 @@ put to physicists: would this have helped you?
 It is model-agnostic: plain markdown instructions and a YAML library, packaged as an Agent
 Skill so it also loads into Claude Code or Claude Science. It doesn't touch the site.
 
-## Status
+### Status of the lookalike assistant
 
 Library and skill v0.5. **In testing it did not beat a plain "Review this paper."
 prompt.** Against journal referees on 16 papers, it raised 15% of their concerns and the
@@ -30,10 +46,11 @@ plain prompt 46%. Assistant runs are paused. From 2026-10-27 the work follows a 
 | | |
 |---|---|
 | `writer-mvp-plan.md` | The plan for the writer-mode MVP: six stages, three lanes, build order. |
-| The plugin | The Claude Code plugin built from that plan (reviewer v1.0) is the root of this repository. Sample dashboard in `eval/sample/`. |
+| The plugin | The Claude Code plugin built from that plan is the root of this repository; its reviewer is now v1.2. Sample dashboard in `eval/sample/`. |
 | `data-plan.md` | The plan for learning from how papers change: a corpus of versions and referee reports, Langfuse for runs and labels, the metrics (including what counts as "enough"), and three stages from public to sensitive data. |
 | `corpus/` | The research corpus: one DuckDB database built from everything below (papers, sets, referee concerns, reviews, judge verdicts, revision records, Journal Club selections). `corpus/README.md`. |
-| `eval.md` | **Start here.** Every experiment (11 of them), its result and verdict, what worked, what didn't and why, and the eval plan with its Step 0 checks. |
+| `eval.md` | **Start here.** Every experiment (14 of them), its result and verdict, what worked, what didn't and why, and the October eval plan with its Step 0 checks. |
+| `eval/stage1/` | Stage 1: fetching the paper versions, the reviewer variants (`engine-v*/`, frozen), the headless runner (`drive.py`), the judge and the scorers. `eval/stage1/README.md`. |
 | `library/lookalikes.yaml` | The library: ordinary effects that can produce a claimed topological signal, each with mechanism, discrete tests, what fuller data would show, and verbatim quotes from sources with URLs. |
 | `skill/SKILL.md` | The workflow, seven steps from claims to report. Plain markdown, usable as a prompt in any model. |
 | `skill/report-template.md` | The one-page report layout. |
@@ -48,7 +65,7 @@ plain prompt 46%. Assistant runs are paused. From 2026-10-27 the work follows a 
 | `scripts/package.sh` | Builds `dist/lookalike-assistant/` and a zip for loading as a skill (generated, not committed). |
 | `prior-work.md` | Existing tools and papers checked for reuse, and how the topological gap protocol compares with the library. |
 
-## Run it
+### Run the lookalike assistant
 
 **In Claude Code**, from this repository:
 
@@ -67,7 +84,7 @@ for the report. If the model can't open links, it marks related work "links not 
 
 **In Claude Science:** see `demo/claude-science.md`.
 
-## Change the library
+### Change the library
 
 Edit `library/lookalikes.yaml` by hand, then run:
 

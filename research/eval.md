@@ -1,24 +1,22 @@
 # Evaluation record: what we tried, what worked, what didn't
 
-*AI only. Every run, score and judgment here was made by the same model between
-2026-10-23 and 2026-10-25. No physicist has checked any of it. This file is the single
-record of the evaluation; the folders under `eval/` hold the runs and data behind it.*
+*AI only. Every run, score and judgment here was made by AI models; no physicist has checked
+any of it. This file is the single record of the evaluation; the folders under `eval/` hold the
+runs and data behind it.*
 
 ## Status
 
-The lookalike assistant (library v0.5, `skill/SKILL.md`) **does not beat a plain "Review
-this paper." prompt.** Against real journal referees on 16 papers, the plain prompt raised
-46% of first-round concerns and the assistant 15%, and the plain prompt raised more on
-every paper. Further assistant runs are paused.
+**The reviewer is v1.2** (plugin 0.8.0, 2026-11-24): three runs of the finding prompt
+(`engine/science.md`) merged by `engine/merge.md`, which keeps every concern and tiers each one
+against an absolute bar. The maintainer's goal is recall first, then tiering, with referee
+concerns as a floor. On the held-out test2 it raises 60% of the referees' concerns (85% counting
+partial matches) with 1.8 *must address* items per accepted version; experiments 12 to 14 and
+`eval/stage1/README.md`. `EVALUATION.md` is the summary for readers; `../docs/status.md` says
+what is next.
 
-From 2026-10-27 the work follows a data-driven eval plan (Notion: "Claude instructions:
-data-driven eval plan for the CMP reviewer"), changed by David on 2026-10-28 (see
-[Plan changes](#plan-changes)). Pick the best existing reviewer, improve it against
-held-out referee concerns, and add the library as a layer only if it earns its place. See
-[Eval plan](#eval-plan-from-2026-10-27). **A new session starts at
-[Next session: start here](#next-session-start-here).** The first API runs were on
-2026-10-28 (rows P1 to P6 under [Plan runs](#plan-runs), $13.37 in all), until the Claude
-API refused new requests at a Console spending limit.
+Experiments 1 to 11 (October 2026) tested the first lookalike assistant (library v0.5,
+`skill/SKILL.md`), which did not beat a plain "Review this paper." prompt (15% of referee
+concerns against 46%), and then the eval plan below, which chose the reviewer.
 
 ## Every experiment at a glance
 
@@ -35,6 +33,9 @@ API refused new requests at a Console spending limit.
 | 9 | 10-24 | v0.5 | Planted number errors (7), assistant against plain prompt | Both caught 7 of 7. | No advantage |
 | 10 | 10-24 | none | Research: what can stand in for "less careful" papers? | Unpublished preprints are a weak proxy. Open referee reports are the best one. | Led to experiment 11 |
 | 11 | 10-25 | v0.5 | Referee match: does it raise what real referees raised? (16 papers, 213 concerns) | Assistant 15%, plain prompt 46%. Plain prompt ahead on all 16 papers. | **Didn't work** |
+| 12 | 11-22 | none | Stage 1: on 54 papers with public reports, do *must address* items fall on the accepted version? | v1.0: no, 4.5 on accepted versions and 4.6 on first drafts; 80% of them match a real referee concern. Inference with reports hidden: 77% precision, 64% recall. | Led to 13 |
+| 13 | 11-22 to 11-24 | none | Can tiers be absolute without losing recall? (v1.1, v1.1 × 3, v1.0's runs re-tiered) | v1.1, one run: *must address* per accepted version 0.7, recall down 6 points (test2). Three v1.0 runs re-tiered (v1.2): recall kept, 1.7 per accepted version (dev2). | **v1.2 adopted** (0.8.0) |
+| 14 | 11-25 | none | v1.2 on the held-out test2 | Recall 60% (three v1.0 runs merged: 62%), tier A precision 83%, *must address* per accepted version 1.8 (4.5). | Confirmed |
 
 ## What worked
 
@@ -347,6 +348,9 @@ extracted by Claude Code subagents (921 first-round concerns), accepted versions
 
 ## Eval plan (from 2026-10-27)
 
+*History: the October plan that chose the reviewer, run through the API harness. Its numbers do
+not mix with stage 1's subagent runs.*
+
 The plan (Notion, "Claude instructions: data-driven eval plan for the CMP reviewer") aims
 for an MVP reviewer that beats the plain prompt on held-out referee concerns within four
 weeks. Pass bar on the test set: recall at least 8 points above the plain prompt (and also
@@ -526,7 +530,7 @@ output. The plan assumed $0.25.
 
 ### Step 0: checks of the plan (2026-10-27)
 
-**Power.** `eval/power.py` reimplements the simulation without Bill's code: per-concern
+**Power.** `eval/power.py` reimplements the plan's power simulation from its description: per-concern
 latent ease with a paper effect, calibrated to 46% recall, a 70% run-to-run repeat rate
 and the observed paper-to-paper spread of 0.20, a gain that varies by paper (latent sd
 0.25), and a paired one-sided t-test over papers. Every cell is within 6 points of the
@@ -618,80 +622,7 @@ up from tier C and the early window, reported separately.
 **Not done yet.** Measured cost per paper-run (step 0.2), the contamination probe on tier C
 (step 0.4) and judge re-runs (step 2) all need API keys.
 
-## Next session: start here
-
-State on 2026-10-28, end of the fourth session that day. Branch
-`claude/youthful-mendel-hww024`, PR #34 (PRs #31 to #33 merged). Spend so far $343.96, of which
-Step 3 is $308.25; every call in `eval/costs.csv`.
-
-**Keys and access.** `CMP_EVAL_ANTHROPIC_KEY` works; `ANTHROPIC_API_KEY` not set.
-`GEMINI_API_KEY` works for `gemini-4-argon` and `gemini-3.8-flash`. Gemini counts thinking in
-its output limit, so `config.json` gives each Gemini model its own `max_output`. Gemini Tier 1
-allows 5M tokens of active batch requests per model; a larger submission gets 429, and
-`run.py send` resubmits the rest on the next pass. David allowed nature.com and
-static-content.springer.com on 2026-10-28; nature.com sends automated requests to its login
-page, and its peer review files are on springer, which answers.
-
-**Batch watch.** Every batch on 2026-10-28 took 1.6 to 8.1 min except one 10-request Opus
-rank batch for MARG: 0 of 10 done at 61 min. It was cancelled by hand and dropped from
-`batches.json`, so the 8 requests that had finished by then were never collected (their cost
-is logged since, $1.40) and were paid for again as synchronous calls. `run.py` now guards
-against both: each submit adds a one-request canary batch; `status` and `collect` log every
-poll to `api/batch_log.csv` and flag a batch STALLED past 30 min with nothing new for 15
-(canary still pending: provider queue; canary done: this batch's requests); `rescue --batch`
-cancels and leaves the record for `collect`, which saves what finished; `collect --wait`
-polls each minute and exits 3 at a stall, for a background runner; `--sync --parallel N`
-reruns what is missing. Responses cut off at their token limit print TRUNCATED.
-
-**Decided by David (U5).** Gemini 4 Argon is the main judge (`config.json` `main_judge`,
-the default for `run.py judge` and `score.py`); Opus 5.5 stays the reviewer. The split is
-dev 30 (`sets.json` `dev30`: the 16 judged + `dev14`) and test 22 (`test22`). Concerns and
-recommendations for all 36 new papers are extracted into `referee.json` (P10). Papers found
-after the split go to the reserve.
-
-**Step 3 result (P11 to P17).** On 30 dev papers × 3 runs, judged by Argon: plain 42%, Liang et
-al. 42%, OpenAIReview 29%. MARG-S-NR on 10 of those papers reaches 62%, and the plain prompt asked
-for 70 concerns reaches 61% at $0.74 a review: MARG's recall is length. Merging three Liang et
-al. runs keeps their full union (+11 points on dev30) in 1.3 times one review's length. Liang et
-al. with MARG's protocol and the CMP checklist (D) is the best short review (49% against 45%,
-not yet significant). Triage tiers put 64 to 70% of the referee majors caught into tier A; the
-order of points (top-11 recall) did not improve under any variant. Analysis and plan:
-`eval/step3-report.md`, `eval/step4-plan.md`. Step 3 cost $308.25 (P11 $144.67, P12 and P13
-$112.68, P14 to P17 $50.90).
-
-**Still open.**
-1. Full MARG-S (with refinement) was not run: about $35 per paper (P12).
-2. Only 3 of 52 papers are clean (2501.06460, 2503.17875 and one new paper), so the
-   false-alarm rate and every clean-paper figure rest on very few papers.
-3. The overlap step (unique concerns) has not run for Step 3.
-
-**Eligible concerns for new papers.** Papers without an experiment 11 `judge.json` have no
-fixed-in-v1 marks; their eligible concerns drop the ones the extractor marked `in_v1: false`
-(14 of 696). The judge's per-review `fixed_in_v1` is recorded but not used for eligibility.
-
-**Pool** (`referee/pool.json`, retrieved 2026-10-28). 228 core papers with a usable file, 90
-post-cutoff and 138 early; 73 borderline; 94 pending; 535 rejected. The springer recheck
-moved 116 pending papers: 91 to core (54 post-cutoff, 37 early), 21 to borderline and 4 to
-rejected (Nature Communications files holding only a one-page transfer sign-off). The 94 still
-pending have no peer review file at MOESM1 to MOESM12, mostly a Supplementary Information file
-only, so their authors probably did not opt in to published peer review. A missing springer
-file answers 403 AccessDenied from Google Cloud Storage. `split.py --keep --write` keeps dev
-30 and test 22 and puts the 54 new post-cutoff papers in the reserve (`referee/split.json`).
-
-**In flight.** Nothing. API reviews are saved as `r<k>.txt`; `reviews()` only counts files
-named `r<number>.txt`.
-
-**Next steps, in order:**
-1. Step 4 base: prompt D (`arms/liangplus_cmp.md`). Next tests (`eval/step4-plan.md`): D asked
-   for more concerns, run three times and merged (exhaustive depth); a separate triage call for
-   ranking; D on the other 20 dev papers to confirm its gain.
-2. With David's OK, top test up toward the plan's 50 from the reserve (no test paper has been
-   run yet), then extract concerns for the added papers (about $0.34 per paper).
-3. Overlap step for Liang and OpenAIReview against plain (`run.py overlap`, Argon).
-4. David checks `judge-audit.md`; regenerate it from Argon on Step 3 runs
-   (`judge_audit.py --judge gemini --n 50`).
-
-## Still open
+## Still open (the lookalike experiments)
 
 - **No physicist ratings.** `eval/ratings/<id>.md` lists every flag and question from
   experiment 3 with blank columns for a physicist to rate. Until someone does,
@@ -703,7 +634,7 @@ named `r<number>.txt`.
   v0.4 for showing physicists, before the referee match. Worth replacing with a report
   from the MVP if it passes.
 
-## Limitations
+## Limitations (the lookalike experiments)
 
 - One model throughout, as assistant, baselines and judge. Judge calls are judgment calls;
   their notes list the hard ones.

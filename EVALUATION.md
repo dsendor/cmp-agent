@@ -1,7 +1,14 @@
 # How well does it anticipate referees?
 
-*Measured October 2026. Every number here is judged by an AI model and is provisional: no
-physicist has yet rated the reviews, and the held-out test papers have not been run.*
+*Measured October and November 2026. Every number here is judged by an AI model and is
+provisional: no physicist has yet rated the reviews. The current reviewer, v1.2, was checked once
+on the held-out test2 papers ([Stage 1](#stage-1-accepted-versions-tier-precision-and-inference-november-2026));
+the October held-out set (22 papers) has not been run.*
+
+**In short:** the default review (v1.2: three runs merged, then tiered against an absolute bar)
+raises 60% of the concerns real referees raised on new papers (85% counting partial matches), and
+83% of its *must address* items match a real referee concern. On the version the journal
+accepted it leaves 1.8 *must address* items, against 3.1 on the first version.
 
 ## The question
 
@@ -23,7 +30,7 @@ raised does the review raise too?
 - **Recall** is the share of all referee concerns a review raised, pooled over papers, with
   95% intervals from resampling papers.
 
-## Results on the development papers
+## History: how the reviewer was chosen (October 2026, API runs)
 
 | Reviewer | Papers | Recall | Change |
 |---|---|---|---|
@@ -92,13 +99,14 @@ above. Details: [`research/eval/stage1/README.md`](research/eval/stage1/README.m
   points match no referee concern; some are real problems the referees missed, some are
   noise, and only a physicist can tell which. The dashboard's decisions are how that will be
   measured.
-- **The held-out papers.** The prompt was developed on the 30 development papers, so its gain
-  could be smaller on new ones. The 22 test papers will be run once, with the reviewer frozen.
+- **The held-out papers.** v1.2 was chosen on dev2 and held up on test2, run once. The October
+  held-out set (22 papers) has not been run with any reviewer yet.
 - **Clean papers.** Accepted versions (stage 1, above) are the closest proxy for a sound
   paper; whether the *must address* items they still get are real gaps or false alarms needs a
   physicist.
-- **Other models and settings.** Measured with Claude Opus 5.5 at high effort through the API.
-  Running inside Claude Code with another model is not measured.
+- **Other models and settings.** The October numbers were measured through the API (Claude Opus
+  5.5 at high effort); stage 1's ran as Claude Code subagents with Claude Opus 5.5. Other models
+  are not measured.
 - **Presentation and copy lanes** are newer and not yet measured.
 
 ## The full record

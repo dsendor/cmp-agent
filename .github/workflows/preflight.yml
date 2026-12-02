@@ -1,0 +1,21 @@
+# Runs tools/preflight.py on every pull request: version bumps, frozen prompts, the claude.ai zip,
+# lab-notes tests, privacy. The finish skill (.claude/skills/finish/) runs the same script locally.
+name: preflight
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Library check dependencies
+        run: pip install pyyaml
+      - name: Preflight
+        run: python3 tools/preflight.py --base origin/${{ github.base_ref }}
