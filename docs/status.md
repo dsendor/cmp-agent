@@ -38,8 +38,8 @@ out, add what you learned that the next session needs. History belongs in git, n
   Held-out test2 confirms dev2: 60% recall (one run: 50%), *must address* 83% accurate, 1.8 per
   accepted version (three runs merged without re-tiering: 4.5). Against the published referee
   prompt of akhmerov/papers-to-end-all-papers, same model: 14% recall on test2 as published, about
-  32% without its length limit, against v1.2's 60% (`research/eval/stage1/README.md`). The no-cap
-  variant's judging stopped at 10 of 43 papers on the Gemini spending cap. One v1.1 run
+  27% without its length limit, against v1.2's 60%; its major issues are not significantly more
+  precise than v1.2's tier A (`research/eval/stage1/README.md`). One v1.1 run
   is `--quick` (`engine/science-quick.md`); its verdict line is not reliable, so the skill does
   not report it. Inference with reports hidden: 77%
   precision, 64% recall. Logged to Langfuse (`langfuse_sync.py stage1`). The CLI is signed in

@@ -192,15 +192,15 @@ issues under A and minor under C, unchanged, for the judge. 2026-11-28.
 
 | | His prompt, as published | His prompt, no cap | v1.0, one run | **v1.2 (default)** |
 |---|---|---|---|---|
-| Recall, strict, dev2 (22 papers) | 16.4% | | 55% (3 runs) | **54.9%** |
-| Recall, strict, test2 (21 papers) | 13.6% | | 50.4% | **60.1%** |
-| … with partial matches, test2 | 32.4% | | 75.2% | **84.5%** |
-| Tier A precision, test2 | 90.2% | | 86.1% | **83.3%** |
+| Recall, strict, dev2 (22 papers) | 16.4% | 25.9% | 55% (3 runs) | **54.9%** |
+| Recall, strict, test2 (21 papers) | 13.6% | 26.8% | 50.4% | **60.1%** |
+| … with partial matches, test2 | 32.4% | 52.8% | 75.2% | **84.5%** |
+| Tier A precision, test2 | 90.2% | 81.1% | 86.1% | **83.3%** |
 | Items per review (test2 first versions) | 8.5 | 14.1 | 23.4 | **25.9** |
 | *Must address* first → accepted, test2 (15 papers) | 2.27 → 1.60 | 2.87 → 2.27 | 3.87 → 3.27 | **3.13 → 1.80** |
 | Accepted versions with none, dev2 + test2 | 0/32 | 0/32 | | 5/32 |
 
-The Gemini spending cap stopped the no-cap variant's judging at 10 test2 papers. On those 10, every arm:
+The no-cap variant was first judged on 10 test2 papers (the Gemini spending cap stopped it there; the other 33 were judged on 2026-12-01). On those 10, every arm:
 
 | test2, 10 papers | As published | No cap | v1.1, one run | v1.0, one run | v1.0 × 3 | **v1.2** |
 |---|---|---|---|---|---|---|
@@ -210,8 +210,8 @@ The Gemini spending cap stopped the no-cap variant's judging at 10 test2 papers.
 | Items per review | 7.8 | 12.9 | 20.6 | 24.4 | 27.7 | 28.2 |
 
 **Reading.** v1.2 finds about four times as many of the referees' concerns as the published prompt
-(60% against 14% strict on the held-out set), and twice as many as the published prompt with its length
-limit removed (68% against 32% on the 10 papers judged). Most of the gap is in how many concerns are
+(60% against 14% strict on the held-out set), and more than twice as many as the published prompt with its length
+limit removed (60% against 27%; dev2 55% against 26%). Most of the gap is in how many concerns are
 raised: per item the no-cap variant matches about as often as one v1.0 run (2.5% and 2.2% of the
 concerns per item), so this project's edge is a method that keeps finding specific, real concerns
 (claims to required evidence to gaps, the condensed matter checklist, three merged runs), not sharper
@@ -219,6 +219,17 @@ items. The published prompt's few major issues are precise (88-90% match a refer
 tiers do not separate accepted from first versions better than v1.2's, and it never reports none on an
 accepted version. Its reports spend their space on reproducibility and writing, which referees of these
 papers seldom raise. It was built for a different job; this measures what that job leaves out.
+
+**Is the published prompt's tier A more precise?** Not significantly. Pooled over the first versions
+of both sets, its major issues match a referee concern 86% of the time, at least partly (74 of 86),
+against 81% for v1.2's tier A (102 of 126; Fisher p 0.40 on test2, 0.81 on dev2); fully, 58% against
+70% (p 0.13 on test2), in v1.2's favour. Without the cap: 79% and 58% (91 and 67 of 115). It raises
+about two major issues per paper against v1.2's three, so the little edge it has is what one expects
+from raising fewer. Ideas worth testing rather than numbers to copy: its definition of major ("would
+change a main conclusion or how far it can be trusted") as the tier A line in the merge, and the
+repository's per-objection verification prompt (`review/prompts/example-verification.txt`: holds,
+partly holds, does not hold) on tier A items, aimed at the 11-point gap between partial and full
+matches.
 
 ### Inference test (`inference/`, `infer_judge.py`)
 
